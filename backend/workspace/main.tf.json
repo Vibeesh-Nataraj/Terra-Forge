@@ -1,0 +1,25 @@
+{
+  "provider": {
+    "azurerm": {
+      "features": {}
+    }
+  },
+  "resource": {
+    "azurerm_resource_group": {
+      "app_rg": {
+        "name": "cloud-app-prod-rg",
+        "location": "East US"
+      }
+    },
+    "azurerm_service_plan": {
+      "app_plan": {
+        "name": "cloud-app-prod-plan",
+        "location": "East US",
+        "resource_group_name": "${azurerm_resource_group.app_rg.name}",
+        "os_type": "Linux",
+        "sku_name": "B1",
+        "worker_count": 1
+      }
+    }
+  }
+}
